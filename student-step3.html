@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Mode - Results - MarkAnalizer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#394d16">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --background:#e3e78c;
+            --foreground: #acb232;
+            --card:#5a6e1b;
+            --primary: #394d16;
+            --secondary: #f0f4f9;
+            --border: #e8ecf2;
+            --muted: #f0f4f9;
+            --muted-foreground: #64748b;
+            --text-primary: #1a2847;
+            --text-secondary: #64748b;
+            --shadow: 0 10px 25px rgba(0,0,0,0.08);
+            --radius: 12px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--background);
+            color: var(--foreground);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            width: 100%;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .page-nav {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .back-btn {
+            background: transparent;
+            border: none;
+            color: var(--primary);
+            cursor: pointer;
+            font-size: 1.5rem;
+            padding: 8px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .back-btn:hover {
+            transform: translateX(-4px);
+        }
+
+        .page-title {
+            font-size: 2rem;
+            color: var(--foreground);
+        }
+
+        .progress-container {
+            margin-bottom: 30px;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--secondary);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 10px;
+            width: 100%;
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            margin-bottom: 20px;
+        }
+
+        .card-header {
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            color: var(--foreground);
+            margin-bottom: 10px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+            color: var(--foreground);
+        }
+
+        .btn-secondary:hover {
+            background: var(--border);
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .result-card {
+            background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+        }
+
+        .result-card.indigo {
+            background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        }
+
+        .result-card.green {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+        }
+
+        .result-card.red {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+        }
+
+        .result-label {
+            font-size: 0.75rem;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .result-value {
+            font-size: 2rem;
+            font-weight: 700;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .button-group .btn {
+            flex: 1;
+            max-width: 200px;
+        }
+
+        .footer {
+            background: linear-gradient(45deg, #afe607, #0e0e0e);
+            color: #fff;
+            text-align: end;
+            padding: 10px 10px;
+            font-family: sans-serif;
+        }
+
+        .footer .heart {
+            color: #ff0000;
+            margin: 0 5px;
+        }
+
+        .footer strong {
+            color: #14e08e;
+        }
+
+        .footer p {
+            margin: 5px 0;
+            font-size: 1rem;
+        }
+
+        .father {
+            font-family: Cursive;
+        }
+
+        .son {
+            font-family: Cursive;
+        }
+
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 1.5rem;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .results-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .button-group .btn {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="page-nav">
+            <a href="student-step2.html" class="back-btn">←</a>
+            <h1 class="page-title">Student Analysis</h1>
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-label">
+                <span>Progress</span>
+                <span>Step 4 of 4</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+        </div>
+
+        <div class="results-grid">
+            <div class="result-card">
+                <div class="result-label">Total</div>
+                <div class="result-value" id="studentTotal">0</div>
+            </div>
+            <div class="result-card indigo">
+                <div class="result-label">Average</div>
+                <div class="result-value" id="studentAverage">0%</div>
+            </div>
+            <div class="result-card green">
+                <div class="result-label">Highest</div>
+                <div class="result-value" id="studentHighest">0</div>
+            </div>
+            <div class="result-card red">
+                <div class="result-label">Lowest</div>
+                <div class="result-value" id="studentLowest">0</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Performance Summary</h2>
+            </div>
+            <div id="studentChartContainer" style="max-height: 300px; overflow-y: auto;"></div>
+        </div>
+
+        <div class="button-group">
+            <a href="mode.html" class="btn btn-secondary">← Back Home</a>
+            <button class="btn btn-primary" onclick="startOver()">Start Over</button>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>Made with <span class="heart">&#10084;</span><span class="son">Elsay</span><strong class="father">Kb</strong></p>
+    </footer>
+
+    <script>
+        function showStudentResults() {
+            const subjects = JSON.parse(sessionStorage.getItem('subjects')) || [];
+            const marks = JSON.parse(sessionStorage.getItem('marks')) || [];
+
+            const total = marks.reduce((a, b) => a + b, 0);
+            const average = (total / marks.length).toFixed(1);
+            const highest = Math.max(...marks);
+            const lowest = Math.min(...marks);
+
+            document.getElementById('studentTotal').textContent = total;
+            document.getElementById('studentAverage').textContent = average + '%';
+            document.getElementById('studentHighest').textContent = highest;
+            document.getElementById('studentLowest').textContent = lowest;
+
+            let chartHTML = '<table style="width: 100%; text-align: center;">';
+            subjects.forEach((sub, i) => {
+                const percent = (marks[i] / 100) * 100;
+                chartHTML += `
+                    <tr style="margin-bottom: 15px;">
+                        <td style="text-align: left; padding: 8px 0;">${sub}</td>
+                        <td style="padding: 8px 0;">
+                            <div style="background: #e8ecf2; height: 30px; border-radius: 6px; overflow: hidden;">
+                                <div style="background: linear-gradient(90deg, #a855f7 0%, #7c3aed 100%); 
+                                           height: 100%; width: ${percent}%; display: flex; align-items: center; 
+                                           justify-content: flex-end; padding-right: 8px; color: white; font-weight: 600;">
+                                    ${marks[i]}
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+            chartHTML += '</table>';
+            document.getElementById('studentChartContainer').innerHTML = chartHTML;
+        }
+
+        function startOver() {
+            sessionStorage.clear();
+            window.location.href = 'student-step0.html';
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', showStudentResults);
+    </script>
+</body>
+</html>

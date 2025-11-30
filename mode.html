@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MarkAnalizer - Choose Mode</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#394d16">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --background: linear-gradient(45deg, #92fe9d, #00c9ff);
+            --foreground: #fff;
+            --card: #db9f34;
+            --primary: #221461;
+            --secondary: #f0f4f9;
+            --border: #e8ecf2;
+            --muted: #f0f4f9;
+            --muted-foreground: #64748b;
+            --text-primary: #1a2847;
+            --text-secondary: #64748b;
+            --shadow: 0 10px 25px rgba(0,0,0,0.08);
+            --radius: 12px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--background);
+            color: var(--foreground);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* Home Page */
+        .home-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .home-content {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .home-content h1 {
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            margin-bottom: 20px;
+            color: var(--foreground);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .home-content h1 span {
+            color: var(--primary);
+            background: rgba(255,255,255,0.8);
+            padding: 0 10px;
+            border-radius: 10px;
+        }
+
+        .home-content p {
+            font-size: 1.2rem;
+            color: var(--muted-foreground);
+            margin-bottom: 40px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 300;
+            background: rgba(255,255,255,0.7);
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .mode-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .mode-card {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 40px 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            border-left: 4px solid transparent;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mode-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--primary);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .mode-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow);
+            border-left-color: var(--primary);
+        }
+
+        .mode-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .mode-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(168, 85, 247, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 40px;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(168, 85, 247, 0.2);
+        }
+
+        .mode-card:hover .mode-icon {
+            background: rgba(168, 85, 247, 0.2);
+            transform: scale(1.1);
+            border-color: rgba(168, 85, 247, 0.4);
+        }
+
+        .mode-card h2 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: var(--foreground);
+        }
+
+        .mode-card p {
+            color: var(--muted-foreground);
+            font-size: 1rem;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .mode-card .cta {
+            color: var(--primary);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .mode-card:hover .cta {
+            transform: translateX(4px);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .footer {
+            background: linear-gradient(45deg, #afe607, #0e0e0e);
+            color: #fff;
+            text-align: end;
+            padding: 15px 20px;
+            font-family: sans-serif;
+            margin-top: auto;
+        }
+        .heart {
+            color: #ff0000;
+            margin: 0 5px;
+            animation: heartbeat 1.5s infinite;
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .footer strong {
+            color: #14e08e;
+        }
+
+        .footer p {
+            margin: 5px 0;
+            font-size: 1rem;
+        }
+
+        .father {
+            font-family: cursive;
+        }
+
+        .son {
+            font-family: cursive;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .mode-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .home-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .home-content p {
+                font-size: 1rem;
+                padding: 10px;
+            }
+            
+            .mode-card {
+                padding: 30px 20px;
+            }
+            
+            .mode-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .home-content h1 {
+                font-size: 2rem;
+            }
+            
+            .mode-card h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="home-page">
+        <div class="container">
+            <div class="home-content">
+                <h1>Mark<span>Analizer</span></h1>
+                <p>Choose your mode to analyze academic performance. Track grades, identify strengths, and improve results with our comprehensive analysis tools.</p>
+            </div>
+
+            <div class="mode-grid">
+                <a href="student-step0.html" class="mode-card">
+                    <div class="mode-icon">&#128104;&#8205;&#127891;</div>
+                    <h2>Student Mode</h2>
+                    <p>Analyze your personal performance, track grades, identify your strengths and weaknesses, and get personalized recommendations for improvement.</p>
+                    <div class="cta">Enter Student Mode →</div>
+                </a>
+
+                <a href="teacher-step0.html" class="mode-card">
+                    <div class="mode-icon">&#128104;&#8205;&#127979;</div>
+                    <h2>Teacher Mode</h2>
+                    <p>Manage class data, analyze student performance, generate reports, and identify trends to improve teaching strategies.</p>
+                    <div class="cta">Enter Teacher Mode →</div>
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <footer class="footer">
+        <p>Made with <span class="heart">❤️</span> by <span class="son">Elsay</span> <strong class="father">Kb</strong></p>
+    </footer>
+</body>
+</html>

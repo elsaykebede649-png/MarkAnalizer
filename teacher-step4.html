@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Mode - Results - MarkAnalizer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#394d16">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --background:#e3e78c;
+            --foreground: #acb232;
+            --card:#5a6e1b;
+            --primary: #394d16;
+            --secondary: #f0f4f9;
+            --border: #e8ecf2;
+            --muted: #f0f4f9;
+            --muted-foreground: #64748b;
+            --text-primary: #1a2847;
+            --text-secondary: #64748b;
+            --shadow: 0 10px 25px rgba(0,0,0,0.08);
+            --radius: 12px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--background);
+            color: var(--foreground);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            width: 100%;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .page-nav {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .back-btn {
+            background: transparent;
+            border: none;
+            color: var(--primary);
+            cursor: pointer;
+            font-size: 1.5rem;
+            padding: 8px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .back-btn:hover {
+            transform: translateX(-4px);
+        }
+
+        .page-title {
+            font-size: 2rem;
+            color: var(--foreground);
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            margin-bottom: 20px;
+        }
+
+        .card-header {
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            color: var(--foreground);
+            margin-bottom: 10px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+            color: var(--foreground);
+        }
+
+        .btn-secondary:hover {
+            background: var(--border);
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .result-card {
+            background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+        }
+
+        .result-card.indigo {
+            background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        }
+
+        .result-label {
+            font-size: 0.75rem;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .result-value {
+            font-size: 2rem;
+            font-weight: 700;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            padding: 12px 20px;
+            cursor: pointer;
+            color: var(--muted-foreground);
+            font-weight: 600;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: var(--secondary);
+            font-weight: 600;
+            color: var(--foreground);
+        }
+
+        tr:hover {
+            background: var(--secondary);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .badge-excellent {
+            background: rgba(34, 197, 94, 0.1);
+            color: #16a34a;
+        }
+
+        .badge-good {
+            background: rgba(59, 130, 246, 0.1);
+            color: #2563eb;
+        }
+
+        .badge-needs {
+            background: rgba(239, 68, 68, 0.1);
+            color: #dc2626;
+        }
+
+        .subject-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-box {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .stat-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--foreground);
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .stat-item.high {
+            background: rgba(16, 185, 129, 0.1);
+            color: #059669;
+        }
+
+        .stat-item.low {
+            background: rgba(239, 68, 68, 0.1);
+            color: #dc2626;
+        }
+
+        .stat-item.avg {
+            background: rgba(59, 130, 246, 0.1);
+            color: #1e40af;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            opacity: 0.8;
+            margin-bottom: 5px;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .button-group .btn {
+            flex: 1;
+            max-width: 200px;
+        }
+
+        .footer {
+            background: linear-gradient(45deg, #afe607, #0e0e0e);
+            color: #fff;
+            text-align: end;
+            padding: 10px 10px;
+            font-family: sans-serif;
+        }
+
+        .footer .heart {
+            color: #ff0000;
+            margin: 0 5px;
+        }
+
+        .footer strong {
+            color: #14e08e;
+        }
+
+        .footer p {
+            margin: 5px 0;
+            font-size: 1rem;
+        }
+
+        .father {
+            font-family: Cursive;
+        }
+
+        .son {
+            font-family: Cursive;
+        }
+
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 1.5rem;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .results-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .button-group .btn {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="page-nav">
+            <a href="teacher-step3.html" class="back-btn">←</a>
+            <h1 class="page-title">Teacher Dashboard</h1>
+        </div>
+
+        <div class="results-grid">
+            <div class="result-card indigo">
+                <div class="result-label">Class Average</div>
+                <div class="result-value" id="classAverage">0%</div>
+            </div>
+            <div class="result-card">
+                <div class="result-label">Top Student</div>
+                <div class="result-value" id="topStudent" style="font-size: 1.2rem; margin-top: 10px;">-</div>
+            </div>
+            <div class="result-card">
+                <div class="result-label">Students</div>
+                <div class="result-value" id="studentsCount">0</div>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('ranking')">Ranking</button>
+            <button class="tab-btn" onclick="switchTab('subjects')">Subjects</button>
+        </div>
+
+        <div id="rankingTab" class="tab-content active">
+            <div class="card">
+                <div class="table-wrapper">
+                    <table id="rankingTable"></table>
+                </div>
+            </div>
+        </div>
+
+        <div id="subjectsTab" class="tab-content">
+            <div class="subject-stats-grid" id="subjectStatsGrid"></div>
+        </div>
+
+        <div class="button-group">
+            <a href="mode.html" class="btn btn-secondary">← Back Home</a>
+            <button class="btn btn-primary" onclick="startOver()">Start New Analysis</button>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>Made with <span class="heart">&#10084;</span><span class="son">Elsay</span><strong class="father">Kb</strong></p>
+    </footer>
+
+    <script>
+        function showTeacherResults() {
+            const studentNames = JSON.parse(sessionStorage.getItem('studentNames')) || [];
+            const subjectNames = JSON.parse(sessionStorage.getItem('subjectNames')) || [];
+            const teacherMarks = JSON.parse(sessionStorage.getItem('teacherMarks')) || [];
+
+            const studentStats = studentNames.map((name, i) => {
+                const sMarks = teacherMarks[i] || [];
+                const total = sMarks.reduce((a, b) => a + (b || 0), 0);
+                const average = sMarks.length > 0 ? total / sMarks.length : 0;
+                return { name, total, average, marks: sMarks };
+            });
+
+            const rankedStudents = [...studentStats].sort((a, b) => b.total - a.total);
+            const classAverage = studentStats.length > 0 ? 
+                studentStats.reduce((a, s) => a + s.average, 0) / studentStats.length : 0;
+
+            document.getElementById('classAverage').textContent = classAverage.toFixed(1) + '%';
+            document.getElementById('topStudent').textContent = rankedStudents[0]?.name || '-';
+            document.getElementById('studentsCount').textContent = studentNames.length;
+
+            const rankingTable = document.getElementById('rankingTable');
+            let html = '<thead><tr><th>Rank</th><th>Student Name</th><th>Total Score</th><th>Average</th><th>Performance</th></tr></thead><tbody>';
+            rankedStudents.forEach((student, i) => {
+                const medal = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : `#${i + 1}`;
+                const badge = student.average >= 90 ? 'badge-excellent' : student.average >= 70 ? 'badge-good' : 'badge-needs';
+                const badgeText = student.average >= 90 ? 'Excellent' : student.average >= 70 ? 'Good' : 'Needs Imp.';
+                html += `<tr>
+                    <td>${medal}</td>
+                    <td style="font-weight: 500;">${student.name}</td>
+                    <td>${student.total}</td>
+                    <td style="font-weight: 700; color: var(--primary);">${student.average.toFixed(1)}%</td>
+                    <td><span class="badge ${badge}">${badgeText}</span></td>
+                </tr>`;
+            });
+            html += '</tbody>';
+            rankingTable.innerHTML = html;
+
+            const subjectStatsGrid = document.getElementById('subjectStatsGrid');
+            subjectStatsGrid.innerHTML = subjectNames.map((sub, i) => {
+                const subMarks = teacherMarks.map(m => m ? m[i] || 0 : 0);
+                const high = Math.max(...subMarks);
+                const low = Math.min(...subMarks);
+                const avg = subMarks.reduce((a, b) => a + b, 0) / subMarks.length;
+                return `
+                    <div class="stat-box">
+                        <div class="stat-title">${sub}</div>
+                        <div class="stat-grid">
+                            <div class="stat-item high">
+                                <div class="stat-label">High</div>
+                                <div class="stat-value">${high}</div>
+                            </div>
+                            <div class="stat-item low">
+                                <div class="stat-label">Low</div>
+                                <div class="stat-value">${low}</div>
+                            </div>
+                            <div class="stat-item avg">
+                                <div class="stat-label">Avg</div>
+                                <div class="stat-value">${avg.toFixed(1)}</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            event.target.classList.add('active');
+            document.getElementById(tab + 'Tab').classList.add('active');
+        }
+
+        function startOver() {
+            sessionStorage.clear();
+            window.location.href = 'teacher-step0.html';
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', showTeacherResults);
+    </script>
+</body>
+</html>

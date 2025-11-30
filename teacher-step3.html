@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Mode - Step 4 - MarkAnalizer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#394d16">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --background:#e3e78c;
+            --foreground: #acb232;
+            --card:#5a6e1b;
+            --primary: #394d16;
+            --secondary: #f0f4f9;
+            --border: #e8ecf2;
+            --muted: #f0f4f9;
+            --muted-foreground: #64748b;
+            --text-primary: #1a2847;
+            --text-secondary: #64748b;
+            --shadow: 0 10px 25px rgba(0,0,0,0.08);
+            --radius: 12px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--background);
+            color: var(--foreground);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            width: 100%;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .page-nav {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .back-btn {
+            background: transparent;
+            border: none;
+            color: var(--primary);
+            cursor: pointer;
+            font-size: 1.5rem;
+            padding: 8px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .back-btn:hover {
+            transform: translateX(-4px);
+        }
+
+        .page-title {
+            font-size: 2rem;
+            color: var(--foreground);
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            margin-bottom: 20px;
+        }
+
+        .card-header {
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            color: var(--foreground);
+            margin-bottom: 10px;
+        }
+
+        .form-input {
+            padding: 12px 16px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.1);
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            width: 100%;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: var(--secondary);
+            font-weight: 600;
+            color: var(--foreground);
+        }
+
+        tr:hover {
+            background: var(--secondary);
+        }
+
+        table input {
+            width: 60px;
+            text-align: center;
+        }
+
+        .footer {
+            background: linear-gradient(45deg, #afe607, #0e0e0e);
+            color: #fff;
+            text-align: end;
+            padding: 10px 10px;
+            font-family: sans-serif;
+        }
+
+        .footer .heart {
+            color: #ff0000;
+            margin: 0 5px;
+        }
+
+        .footer strong {
+            color: #14e08e;
+        }
+
+        .footer p {
+            margin: 5px 0;
+            font-size: 1rem;
+        }
+
+        .father {
+            font-family: Cursive;
+        }
+
+        .son {
+            font-family: Cursive;
+        }
+
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 1.5rem;
+            }
+
+            .card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="page-nav">
+            <a href="teacher-step2.html" class="back-btn">←</a>
+            <h1 class="page-title">Teacher Dashboard</h1>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Enter Student Marks</h2>
+            </div>
+            <div class="table-wrapper">
+                <table id="marksTable"></table>
+            </div>
+            <button class="btn btn-primary" onclick="nextStep()">Generate Full Report &#127942;</button>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>Made with <span class="heart">&#10084;</span><span class="son">Elsay</span><strong class="father">Kb</strong></p>
+    </footer>
+
+    <script>
+        let teacherMarks = [];
+
+        function renderMarksTable() {
+            const studentNames = JSON.parse(sessionStorage.getItem('studentNames')) || [];
+            const subjectNames = JSON.parse(sessionStorage.getItem('subjectNames')) || [];
+            const numStudents = studentNames.length;
+            const numSubjects = subjectNames.length;
+
+            const table = document.getElementById('marksTable');
+            let html = '<thead><tr><th style="text-align: left;">Student Name</th>';
+            subjectNames.forEach(sub => {
+                html += `<th style="text-align: center;">${sub}</th>`;
+            });
+            html += '</tr></thead><tbody>';
+
+            studentNames.forEach((student, si) => {
+                html += `<tr><td style="text-align: left; font-weight: 500;">${student}</td>`;
+                subjectNames.forEach((_, suj) => {
+                    html += `<td style="text-align: center;">
+                        <input type="number" class="form-input" min="0" max="100" 
+                            style="width: 60px;" 
+                            value="${teacherMarks[si] ? teacherMarks[si][suj] || '' : ''}"
+                            onchange="updateMark(${si}, ${suj}, this.value)">
+                    </td>`;
+                });
+                html += '</tr>';
+            });
+            html += '</tbody>';
+            table.innerHTML = html;
+        }
+
+        function updateMark(studentIndex, subjectIndex, value) {
+            if (!teacherMarks[studentIndex]) {
+                teacherMarks[studentIndex] = [];
+            }
+            teacherMarks[studentIndex][subjectIndex] = value ? parseInt(value) : '';
+        }
+
+        function nextStep() {
+            // Store marks and redirect to results
+            sessionStorage.setItem('teacherMarks', JSON.stringify(teacherMarks));
+            window.location.href = 'teacher-step4.html';
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedMarks = sessionStorage.getItem('teacherMarks');
+            teacherMarks = savedMarks ? JSON.parse(savedMarks) : [];
+            renderMarksTable();
+        });
+    </script>
+</body>
+</html>

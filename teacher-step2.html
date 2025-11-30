@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Mode - Step 3 - MarkAnalizer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#394d16">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --background:#e3e78c;
+            --foreground: #acb232;
+            --card:#5a6e1b;
+            --primary: #394d16;
+            --secondary: #f0f4f9;
+            --border: #e8ecf2;
+            --muted: #f0f4f9;
+            --muted-foreground: #64748b;
+            --text-primary: #1a2847;
+            --text-secondary: #64748b;
+            --shadow: 0 10px 25px rgba(0,0,0,0.08);
+            --radius: 12px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--background);
+            color: var(--foreground);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            width: 100%;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .page-nav {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .back-btn {
+            background: transparent;
+            border: none;
+            color: var(--primary);
+            cursor: pointer;
+            font-size: 1.5rem;
+            padding: 8px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .back-btn:hover {
+            transform: translateX(-4px);
+        }
+
+        .page-title {
+            font-size: 2rem;
+            color: var(--foreground);
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            margin-bottom: 20px;
+        }
+
+        .card-header {
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            color: var(--foreground);
+            margin-bottom: 10px;
+        }
+
+        .card-content {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .form-input {
+            padding: 12px 16px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.1);
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            width: 100%;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        .scroll-area {
+            max-height: 40vh;
+            overflow-y: auto;
+            padding-right: 10px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 15px;
+        }
+
+        .scroll-area::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .scroll-area::-webkit-scrollbar-track {
+            background: var(--secondary);
+            border-radius: 3px;
+        }
+
+        .scroll-area::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 3px;
+        }
+
+        .input-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .input-row .form-input {
+            flex: 1;
+        }
+
+        .input-index {
+            min-width: 25px;
+            color: var(--muted-foreground);
+            font-size: 0.9rem;
+            font-family: monospace;
+        }
+
+        .footer {
+            background: linear-gradient(45deg, #afe607, #0e0e0e);
+            color: #fff;
+            text-align: end;
+            padding: 10px 10px;
+            font-family: sans-serif;
+        }
+
+        .footer .heart {
+            color: #ff0000;
+            margin: 0 5px;
+        }
+
+        .footer strong {
+            color: #14e08e;
+        }
+
+        .footer p {
+            margin: 5px 0;
+            font-size: 1rem;
+        }
+
+        .father {
+            font-family: Cursive;
+        }
+
+        .son {
+            font-family: Cursive;
+        }
+
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 1.5rem;
+            }
+
+            .card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="page-nav">
+            <a href="teacher-step1.html" class="back-btn">←</a>
+            <h1 class="page-title">Teacher Dashboard</h1>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Enter Subject Names</h2>
+            </div>
+            <div class="card-content">
+                <div class="scroll-area" id="subjectNamesContainer"></div>
+                <button class="btn btn-primary" onclick="nextStep()">Next: Enter Marks →</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>Made with <span class="heart">&#10084;</span><span class="son">Elsay</span><strong class="father">Kb</strong></p>
+    </footer>
+
+    <script>
+        let subjectNames = [];
+
+        function renderSubjectNames() {
+            const numSubjects = parseInt(sessionStorage.getItem('numSubjectsTeacher')) || 5;
+            const container = document.getElementById('subjectNamesContainer');
+            container.innerHTML = subjectNames.map((name, i) => `
+                <div class="input-row">
+                    <span class="input-index">${i + 1}</span>
+                    <input type="text" class="form-input" placeholder="Subject ${i + 1}" value="${name}"
+                        onchange="subjectNames[${i}] = this.value">
+                </div>
+            `).join('');
+        }
+
+        function nextStep() {
+            if (subjectNames.some(n => !n.trim())) {
+                alert('Please fill all subject names');
+                return;
+            }
+            // Store subject names and redirect to next step
+            sessionStorage.setItem('subjectNames', JSON.stringify(subjectNames));
+            window.location.href = 'teacher-step3.html';
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            const numSubjects = parseInt(sessionStorage.getItem('numSubjectsTeacher')) || 5;
+            const savedSubjects = sessionStorage.getItem('subjectNames');
+            subjectNames = savedSubjects ? JSON.parse(savedSubjects) : Array(numSubjects).fill('');
+            renderSubjectNames();
+        });
+    </script>
+</body>
+</html>
